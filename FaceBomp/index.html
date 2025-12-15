@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FaceBomb</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1d4a">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <h1 id="game-title">🎯 FaceBomb</h1>
+  <a href="rules.html" id="rules-btn">📜 Rules</a>
+</div>
+
+<!-- CONTROLS -->
+<div id="game-controls">
+  <button id="start-btn">Start</button>
+  <button id="stop-btn">Stop</button>
+
+  <select id="difficulty">
+    <option value="easy">🟢 Easy</option>
+    <option value="medium" selected>🟡 Medium</option>
+    <option value="hard">🔴 Hard</option>
+  </select>
+
+  <button id="sound-btn">🔊 Sound On</button>
+
+  <div class="info">Score: <span id="score">0</span></div>
+  <div class="info">Time: <span id="timer">30</span>s</div>
+</div>
+
+<div id="high-score-box">
+  🏆 High Score: <span id="high-score">0</span>
+</div>
+
+<!-- GAME BOARD -->
+<div id="game-board">
+  <div class="hole"><img></div>
+  <div class="hole"><img></div>
+  <div class="hole"><img></div>
+  <div class="hole"><img></div>
+  <div class="hole"><img></div>
+  <div class="hole"><img></div>
+</div>
+
+<!-- GAME OVER -->
+<div id="final-message">
+  <h2>Game Over</h2>
+  <p>Your Score: <span id="final-score">0</span></p>
+</div>
+
+<!-- SOUNDS -->
+<audio id="sound-start" src="sounds/start.mp3" preload="auto"></audio>
+<audio id="sound-hit" src="sounds/hit.mp3" preload="auto"></audio>
+<audio id="sound-gameover" src="sounds/gameover.mp3" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

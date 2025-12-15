@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #5b8cff, #0b1d4a);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  padding: 12px;
+}
+
+/* TOP BAR */
+.top-bar {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+}
+
+#game-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+#rules-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffe082, #ffca28);
+  color: #222;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* CONTROLS */
+#game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+button, select {
+  padding: 10px 16px;
+  border-radius: 22px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#start-btn { background: #00e5ff; }
+#stop-btn { background: #ff5252; color: #fff; }
+#sound-btn { background: #ffe082; }
+select { background: #eceff1; }
+
+.info {
+  font-size: 0.95rem;
+}
+
+/* HIGH SCORE */
+#high-score-box {
+  margin-top: 12px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #ffd54f, #ffb300);
+  color: #222;
+  font-weight: bold;
+  border-radius: 25px;
+}
+
+/* BOARD */
+#game-board {
+  margin-top: 25px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  max-width: 420px;
+  width: 100%;
+}
+
+.hole {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, #2c6bff, #061a44);
+  position: relative;
+  overflow: hidden;
+}
+
+/* FACE */
+.hole img {
+  position: absolute;
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  object-fit: cover;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 130%) scale(0.8);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.25s ease;
+}
+
+.hole.active img {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* GAME OVER */
+#final-message {
+  display: none;
+  margin-top: 20px;
+  padding: 18px 25px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 18px;
+  text-align: center;
+}
+
+/* RULES */
+.rules-box {
+  max-width: 600px;
+  background: rgba(0,0,0,0.45);
+  padding: 25px;
+  border-radius: 20px;
+}
+
+.rules-box ul {
+  list-style: none;
+  line-height: 1.8;
+}
